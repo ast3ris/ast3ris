@@ -1,0 +1,154 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 350" width="220" height="167" role="img" aria-label="Hi!">
+  <title>Hi!</title>
+  <style>
+    /* Animasi utama huruf H, i, ! */
+    .letter-group {
+      transform-box: fill-box;
+      transform-origin: center bottom;
+      transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1);
+      cursor: pointer;
+    }
+
+    .letter-h {
+      animation: letterAnim 2.1s ease-in-out 0s infinite;
+    }
+    .letter-i {
+      animation: letterAnim 2.1s ease-in-out 0.29s infinite;
+    }
+    .letter-ex {
+      animation: letterAnim 2.1s ease-in-out 0.59s infinite;
+    }
+
+    /* Efek interaktif CSS murni saat kursor menyentuh huruf */
+    .letter-group:hover {
+      animation-play-state: paused;
+      transform: translateY(-16px) scale(1.09) rotate(-3deg);
+    }
+
+    /* Efek tambahan untuk titik huruf i saat hover */
+    .i-dot {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: dotFloat 2.1s ease-in-out 0.29s infinite;
+    }
+    .letter-i:hover .i-dot {
+      transform: translateY(-10px) scale(1.1);
+    }
+
+    /* Animasi 7 segitiga konfeti di sekitar tulisan */
+    .tri {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: triPop 2.63s ease-in-out infinite;
+    }
+    .tri-1 { animation-delay: 0s; }
+    .tri-2 { animation-delay: 0.25s; }
+    .tri-3 { animation-delay: 0.5s; }
+    .tri-4 { animation-delay: 0.75s; }
+    .tri-5 { animation-delay: 1.0s; }
+    .tri-6 { animation-delay: 1.25s; }
+    .tri-7 { animation-delay: 1.5s; }
+
+    svg:hover .tri {
+      animation-duration: 0.85s;
+    }
+    
+    @keyframes letterAnim {
+      0%, 100% { transform: translateY(0px) rotate(0deg) scale(1, 1); }
+      20%      { transform: translateY(4px) rotate(-1.5deg) scale(1.04, 0.95); }
+      45%      { transform: translateY(-13px) rotate(2deg) scale(0.97, 1.05); }
+      68%      { transform: translateY(2px) rotate(-1deg) scale(1.02, 0.98); }
+      84%      { transform: translateY(-3px) rotate(0.5deg) scale(1, 1); }
+    }
+
+    @keyframes dotFloat {
+      0%, 100% { transform: translateY(0px); }
+      45%      { transform: translateY(-7px); }
+    }
+
+    @keyframes triPop {
+      0%, 100% { transform: scale(1) rotate(0deg); opacity: 0.95; }
+      50%      { transform: scale(1.22) rotate(14deg); opacity: 1; }
+    }
+  </style>
+
+  <!-- 7 SEGITIGA KONFETI SEPERTI REFERENSI -->
+  <g fill="#C8F92A" stroke="#C8F92A" stroke-width="3" stroke-linejoin="round">
+    <!-- 1. Kiri atas -->
+    <polygon class="tri tri-1" points="48,50 61,40 64,57" />
+    <!-- 2. Tengah atas -->
+    <polygon class="tri tri-2" points="205,28 223,28 214,45" />
+    <!-- 3. Kanan atas -->
+    <polygon class="tri tri-3" points="384,26 403,32 388,46" />
+    <!-- 4. Kanan tengah -->
+    <polygon class="tri tri-4" points="417,178 437,168 435,189" />
+    <!-- 5. Kanan bawah -->
+    <polygon class="tri tri-5" points="330,295 346,307 328,314" />
+    <!-- 6. Kiri bawah tengah -->
+    <polygon class="tri tri-6" points="145,289 156,312 133,309" />
+    <!-- 7. Kiri tengah -->
+    <polygon class="tri tri-7" points="19,213 43,214 27,232" />
+  </g>
+
+  <!-- HURUF "H" 3D (Pink + Ekstrusi Ungu Gelap ke Kiri-Bawah) -->
+  <g class="letter-group letter-h" data-letter="H" data-freq="523.25">
+    <!-- Sisi kedalaman 3D -->
+    <g fill="#861A84" stroke="#861A84" stroke-width="2" stroke-linejoin="round">
+      <!-- Bayangan salinan geser kiri-bawah (-17, +11) -->
+      <path d="M 76,84 C 76,80 79,78 84,78 L 130,77 C 135,77 137,80 137,85 L 139,165 L 166,159 L 165,84 C 165,80 168,78 173,78 L 217,78 C 222,78 225,81 225,86 L 228,263 C 228,268 225,270 220,270 L 170,271 C 165,271 163,268 163,263 L 161,191 L 137,194 L 135,263 C 135,268 132,271 127,271 L 84,272 C 79,272 76,269 76,264 Z" />
+      <!-- Penghubung sudut 3D agar solid tanpa celah -->
+      <polygon points="94,70 77,81 76,267 96,258" />
+      <polygon points="151,257 134,268 82,272 99,261" />
+      <polygon points="183,70 166,81 166,161 183,150" />
+      <polygon points="244,255 227,269 167,271 184,258" />
+      <polygon points="154,183 137,194 161,191 178,180" />
+    </g>
+    <!-- Wajah depan huruf H -->
+    <path fill="#F06CE0" stroke="#F06CE0" stroke-width="2" stroke-linejoin="round"
+          d="M 93,73 C 93,69 96,67 101,67 L 147,66 C 152,66 154,69 154,74 L 156,154 L 183,148 L 182,73 C 182,69 185,67 190,67 L 234,67 C 239,67 242,70 242,75 L 245,252 C 245,257 242,259 237,259 L 187,260 C 182,260 180,257 180,252 L 178,180 L 154,183 L 152,252 C 152,257 149,260 144,260 L 101,261 C 96,261 93,258 93,253 Z" />
+  </g>
+
+  <!-- HURUF "i" 3D (Biru Langit + Ekstrusi Teal Gelap ke Kiri-Bawah) -->
+  <g class="letter-group letter-i" data-letter="i" data-freq="659.25">
+    <!-- Batang huruf i -->
+    <g fill="#1C4B5C" stroke="#1C4B5C" stroke-width="2" stroke-linejoin="round">
+      <!-- Salinan geser (-12, +11) -->
+      <path d="M 254,154 C 254,148 260,144 274,142 C 288,140 296,143 296,150 L 301,254 C 301,259 298,262 293,262 L 260,263 C 255,263 252,260 252,255 Z" />
+      <!-- Penghubung sudut batang -->
+      <polygon points="268,139 255,150 252,259 266,248" />
+      <polygon points="313,246 299,261 256,263 269,251" />
+    </g>
+    <path fill="#73D1F6" stroke="#73D1F6" stroke-width="2" stroke-linejoin="round"
+          d="M 266,143 C 266,137 272,133 286,131 C 300,129 308,132 308,139 L 313,243 C 313,248 310,251 305,251 L 272,252 C 267,252 264,249 264,244 Z" />
+
+    <!-- Titik huruf i (Silinder 3D mulus) -->
+    <g class="i-dot">
+      <g fill="#1C4B5C">
+        <ellipse cx="272" cy="100" rx="28" ry="26" />
+        <polygon points="263,70 251,81 291,120 303,109" />
+      </g>
+      <ellipse cx="284" cy="89" rx="28" ry="26" fill="#73D1F6" />
+    </g>
+  </g>
+
+  <!-- TANDA SERU "!" 3D (Hijau Lime + Ekstrusi Zaitun Gelap ke Kiri-Bawah) -->
+  <g class="letter-group letter-ex" data-letter="!" data-freq="783.99">
+    <!-- Batang atas tanda seru -->
+    <g fill="#5B7A14" stroke="#5B7A14" stroke-width="2" stroke-linejoin="round">
+      <!-- Salinan geser (-13, +9) -->
+      <path d="M 322,78 C 321,72 325,68 332,68 L 368,68 C 374,68 377,72 376,78 L 365,199 C 364,204 361,207 356,207 L 341,208 C 335,208 332,205 332,200 Z" />
+      <!-- Penghubung sudut batang -->
+      <polygon points="336,64 322,74 332,204 345,194" />
+      <polygon points="378,192 364,205 337,208 350,197" />
+    </g>
+    <path fill="#C8F92A" stroke="#C8F92A" stroke-width="2" stroke-linejoin="round"
+          d="M 335,69 C 334,63 338,59 345,59 L 381,59 C 387,59 390,63 389,69 L 378,190 C 377,195 374,198 369,198 L 354,199 C 348,199 345,196 345,191 Z" />
+
+    <!-- Titik bawah tanda seru (Silinder 3D mulus) -->
+    <g fill="#5B7A14">
+      <ellipse cx="354" cy="242" rx="21" ry="20" />
+      <polygon points="354,218 342,226 366,259 378,251" />
+    </g>
+    <ellipse cx="366" cy="234" rx="21" ry="20" fill="#C8F92A" />
+  </g>
+</svg>
